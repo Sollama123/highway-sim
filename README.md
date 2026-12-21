@@ -5,7 +5,21 @@ deformation, raycast-suspension driving physics, 72 instanced AI vehicles, proce
 Audio and a glassmorphism HUD. Built with Vite + three.js, zero external engine/audio/UI
 libraries.
 
-![chase view](docs/screenshots/chase.png)
+![chase view](docs/screenshots/chase.jpg)
+![hero car, front three-quarter](docs/screenshots/hero-front34.jpg)
+![traffic close-up](docs/screenshots/traffic-close.jpg)
+![cockpit view](docs/screenshots/cockpit.jpg)
+
+## Assets & architecture
+
+The player drives a real GLB hero car (Khronos **CarConcept**, CC BY 4.0 —
+Eric Chadwick / Darmstadt Graphics Group) with separate spinning wheels and
+permanent crash dents; the 72 traffic cars are instanced GLB models (Kenney
+Car Kit, CC0, plus the Cesium Milk Truck, CC BY 4.0). Environment: Poly Haven
+CC0 HDRI + asphalt PBR maps. Full sourcing, verified measurements, rendering
+and physics decisions (including the custom-raycast vs Rapier evaluation) are
+documented in [`ARCHITECTURE.md`](ARCHITECTURE.md); licence texts ship in
+`public/assets/models/licenses/`.
 
 ## Run it
 

@@ -3,6 +3,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { createFilmPass } from './filmPass.js';
 
 import { createEnvironment } from './env.js';
 import { createWorld, CAR_LIMIT_X, TILE_LEN } from './world.js';
@@ -22,9 +23,9 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'hi
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap; // r188: PCFSoft removed
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.02;
+renderer.toneMappingExposure = 0.97;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
@@ -36,7 +37,7 @@ const hud = new Hud();
 hud.setLoading('loading HDRI environment…');
 
 // ---------------------------------------------------------------- state
-let env, world, car, vehicle, traffic, effects, composer, bloomPass;
+let env, world, car, vehicle, traffic, effects, composer, bloomPass, filmPass;
 let audio = new GameAudio();
 let ready = false;
 let started = false;
@@ -70,9 +71,13 @@ async function init() {
   env = await createEnvironment(renderer, scene, (p) => hud.setLoading(`loading HDRI environment… ${Math.round(p * 100)}%`));
   hud.setLoading('building highway…');
   world = createWorld(scene, renderer);
-  car = new PlayerCar(scene);
   vehicle = new Vehicle();
+  hud.setLoading('loading player car (Car Concept GLB)…');
+  car = new PlayerCar(scene);
+  await car.build();
+  hud.setLoading('loading traffic models…');
   traffic = new Traffic(scene);
+  await traffic.build();
   effects = new Effects(scene);
 
   const composerTarget = new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight, {
@@ -82,8 +87,10 @@ async function init() {
   composer = new EffectComposer(renderer, composerTarget);
   composer.setSize(window.innerWidth, window.innerHeight);
   composer.addPass(new RenderPass(scene, camera));
-  bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.4, 0.55, 0.82);
+  bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.4, 1.0);
   composer.addPass(bloomPass);
+  filmPass = createFilmPass();
+  composer.addPass(filmPass);
   composer.addPass(new OutputPass());
 
   // settle the suspension before the first frame
@@ -196,7 +203,7 @@ function handleCollisions(dt) {
       continue;
     }
     // near miss: close pass without touching
-    if (!c.nearMissed && c.hitCooldown <= 0 && Math.abs(dx) < 4.05 && Math.abs(dz) < 3.4) {
+    if (!c.nearMissed && c.hitCooldown <= 0 && Math.abs(dx) < 0.92 + c.halfW + 0.85 && Math.abs(dz) < (1.78 + c.halfL) * 0.92) {
       const relVz = Math.abs(vehicle.vel.z - c.dir * c.speed);
       if (relVz > 9) {
         c.nearMissed = true;
@@ -210,8 +217,8 @@ function handleCollisions(dt) {
 
     // OBB overlap in the player's local frame
     _v1.set(dx, 0, dz).applyQuaternion(_qInv);
-    const px = 0.95 + 0.92 * c.scale;
-    const pz = 2.25 + 2.2 * c.scale;
+    const px = 0.92 + c.halfW;
+    const pz = 1.78 + c.halfL;
     const ox = px - Math.abs(_v1.x);
     const oz = pz - Math.abs(_v1.z);
     if (ox <= 0 || oz <= 0) continue;
@@ -299,8 +306,8 @@ function updateCamera(dt) {
     // dynamic chase cam: pulls back and widens with speed, swings slightly with steering
     const velDir = vehicle.vel.lengthSq() > 9 ? _v4.copy(vehicle.vel).normalize() : _v4.copy(fwd);
     const dir = _v2.copy(fwd).lerp(velDir, 0.42).normalize();
-    const dist = 5.65 + speedAbs * 0.04 + (vehicle.nitroActive ? 0.9 : 0);
-    const height = 2.02 + speedAbs * 0.007;
+    const dist = 4.95 + speedAbs * 0.035 + (vehicle.nitroActive ? 0.8 : 0);
+    const height = 1.82 + speedAbs * 0.006;
     const desired = new THREE.Vector3().copy(p).addScaledVector(dir, -dist);
     desired.y = height;
     desired.x += -vehicle.steer * 0.5;
@@ -311,8 +318,8 @@ function updateCamera(dt) {
     }
     const k = 1 - Math.exp(-9 * dt);
     camChasePos.lerp(desired, k);
-    const look = new THREE.Vector3().copy(p).addScaledVector(fwd, 5.2 + speedAbs * 0.045);
-    look.y = 0.82;
+    const look = new THREE.Vector3().copy(p).addScaledVector(fwd, 5.0 + speedAbs * 0.045);
+    look.y = 0.66;
     camLookSmooth.lerp(look, 1 - Math.exp(-11 * dt));
     camera.position.copy(camChasePos).add(shakeVec);
     camera.up.set(0, 1, 0);
@@ -322,15 +329,15 @@ function updateCamera(dt) {
     camFov = damp(camFov, targetFov, 4, dt);
   } else if (camMode === 1) {
     // hood cam
-    camera.position.set(0, 0.42, -1.05).applyQuaternion(q).add(p).addScaledVector(shakeVec, 0.6);
-    const look = new THREE.Vector3(0, 0.3, -16).applyQuaternion(q).add(p);
+    camera.position.set(0, 0.34, -1.28).applyQuaternion(q).add(p).addScaledVector(shakeVec, 0.6);
+    const look = new THREE.Vector3(0, 0.18, -16).applyQuaternion(q).add(p);
     camera.up.set(0, 1, 0).applyQuaternion(q);
     camera.lookAt(look);
     camFov = damp(camFov, 68 + clamp(speedAbs / 62, 0, 1.2) * 10, 5, dt);
   } else {
     // cockpit cam (driver's eye) — window glass hidden, dark inner shell shown
-    camera.position.set(-0.36, 0.5, 0.3).applyQuaternion(q).add(p).addScaledVector(shakeVec, 0.8);
-    const look = new THREE.Vector3(-0.36, 0.42, -20).applyQuaternion(q).add(p);
+    camera.position.set(0, 0.3, -0.16).applyQuaternion(q).add(p).addScaledVector(shakeVec, 0.8);
+    const look = new THREE.Vector3(0, 0.22, -20).applyQuaternion(q).add(p);
     camera.up.set(0, 1, 0).applyQuaternion(q);
     camera.lookAt(look);
     camera.rotation.z += rand(-1, 1) * shake * 0.02;
@@ -433,6 +440,7 @@ function frame(now) {
     });
   }
 
+  if (filmPass) filmPass.uniforms.tTime.value = t;
   composer.render();
   requestAnimationFrame(frame);
 }

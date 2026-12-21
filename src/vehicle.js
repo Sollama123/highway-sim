@@ -67,7 +67,7 @@ export class Vehicle {
       steer: 0,
       spin: 0,
       spinVel: 0,
-      centerY: -0.264,
+      centerY: -(REST_LENGTH - 0.08),
       vLong: 0,
       vLat: 0,
     }));

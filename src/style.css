@@ -925,3 +925,11 @@ body.hit-flash::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+.credits {
+  margin-top: 14px;
+  max-width: 560px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(232, 236, 245, 0.55);
+}

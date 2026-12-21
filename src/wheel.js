@@ -1,8 +1,12 @@
 import * as THREE from 'three';
 import { GeoBucket, mat4 } from './util.js';
 
-export const WHEEL_RADIUS = 0.365;
+// Physics tyre radius (measured from the GLB player car's actual tyre
+// vertex bounds at load scale: ~0.61 m diameter -> r=0.31; see playerCar).
+// The lathe geometry below is authored at 0.365 m and scaled to this.
+export const WHEEL_RADIUS = 0.31;
 export const WHEEL_WIDTH = 0.29;
+const WHEEL_SCALE = WHEEL_RADIUS / 0.365;
 
 /**
  * Wheel pieces (axis = X, centred at origin):
@@ -46,7 +50,12 @@ export function buildWheelGeometries() {
   bright.add(hub, mat4(0.085, 0, 0));
   hub.dispose();
 
-  return { tire, dark: dark.build(), bright: bright.build() };
+  const darkGeo = dark.build();
+  const brightGeo = bright.build();
+  tire.scale(WHEEL_SCALE, WHEEL_SCALE, WHEEL_SCALE);
+  darkGeo.scale(WHEEL_SCALE, WHEEL_SCALE, WHEEL_SCALE);
+  brightGeo.scale(WHEEL_SCALE, WHEEL_SCALE, WHEEL_SCALE);
+  return { tire, dark: darkGeo, bright: brightGeo };
 }
 
 function LatheGeometry2(points, segments) {

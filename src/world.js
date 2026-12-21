@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { GeoBucket, mat4, addCylinderBetween, radialTexture, signTexture, rand } from './util.js';
+import { GeoBucket, mat4, addCylinderBetween, radialTexture, signTexture, rand, noiseTexture } from './util.js';
 
 export const LANE_W = 3.6;
 export const LANES_FWD = [2.4, 6.0, 9.6, 13.2]; // travelling -Z (player direction)
@@ -45,7 +45,7 @@ export function createWorld(scene, renderer) {
     if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = maxAniso;
-    t.repeat.set((ROAD_HALF * 2) / 7, TILE_LEN / 7);
+    t.repeat.set((ROAD_HALF * 2) / 6, TILE_LEN / 6);
     return t;
   };
   const asphaltMap = loadTex('asphalt_diff_1k.jpg', true);
@@ -65,47 +65,47 @@ export function createWorld(scene, renderer) {
     asphalt: new THREE.MeshStandardMaterial({
       map: asphaltMap,
       normalMap: asphaltNormal,
-      normalScale: new THREE.Vector2(0.85, 0.85),
+      normalScale: new THREE.Vector2(0.7, 0.7),
       roughnessMap: asphaltRough,
       roughness: 1.0,
       metalness: 0.0,
-      color: 0xa8acb4,
-      envMapIntensity: 0.55,
+      color: 0xf4f4f4,
+      envMapIntensity: 0.22,
     }),
     lineWhite: new THREE.MeshStandardMaterial({
-      color: 0xd8d8d0,
-      roughness: 0.5,
+      color: 0xc9c9b8,
+      roughness: 0.85,
       metalness: 0.0,
-      envMapIntensity: 0.7,
+      envMapIntensity: 0.3,
       polygonOffset: true,
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -2,
     }),
     lineYellow: new THREE.MeshStandardMaterial({
-      color: 0xd9a52e,
-      roughness: 0.5,
+      color: 0xc79a2e,
+      roughness: 0.85,
       metalness: 0.0,
-      envMapIntensity: 0.6,
+      envMapIntensity: 0.3,
       polygonOffset: true,
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -2,
     }),
-    concrete: new THREE.MeshStandardMaterial({ color: 0x9a948a, roughness: 0.92, metalness: 0.0, envMapIntensity: 0.45 }),
-    metal: new THREE.MeshStandardMaterial({ color: 0x23272e, roughness: 0.42, metalness: 0.85, envMapIntensity: 0.9 }),
-    emissive: new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 2.15, 1.1) }),
+    concrete: new THREE.MeshStandardMaterial({ color: 0x847f76, roughness: 0.96, metalness: 0.0, envMapIntensity: 0.28, bumpMap: noiseTexture(256, 11), bumpScale: 0.6 }),
+    metal: new THREE.MeshStandardMaterial({ color: 0x2c3138, roughness: 0.45, metalness: 0.85, envMapIntensity: 0.7 }),
+    emissive: new THREE.MeshBasicMaterial({ color: new THREE.Color(3.0, 1.9, 1.0) }),
     glow: new THREE.MeshBasicMaterial({
       map: lampTex,
       color: 0xffb060,
       transparent: true,
-      opacity: 0.3,
+      opacity: 0.16,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       polygonOffset: true,
       polygonOffsetFactor: -4,
       polygonOffsetUnits: -4,
     }),
-    dirt: new THREE.MeshStandardMaterial({ color: 0x3d3128, roughness: 1.0, metalness: 0.0, flatShading: true, envMapIntensity: 0.35 }),
-    bush: new THREE.MeshStandardMaterial({ color: 0x262e20, roughness: 1.0, metalness: 0.0, flatShading: true, envMapIntensity: 0.3 }),
+    dirt: new THREE.MeshStandardMaterial({ color: 0x4c4036, roughness: 1.0, metalness: 0.0, flatShading: true, envMapIntensity: 0.22 }),
+    bush: new THREE.MeshStandardMaterial({ color: 0x1f281b, roughness: 1.0, metalness: 0.0, flatShading: true, envMapIntensity: 0.18 }),
     signA: new THREE.MeshStandardMaterial({
       map: signA,
       emissive: 0xffffff,
@@ -177,7 +177,7 @@ export function createWorld(scene, renderer) {
         b.metal.add(new THREE.BoxGeometry(0.95, 0.10, 0.34), mat4(s * 3.55, 10.42, lz));
         b.emissive.add(new THREE.BoxGeometry(0.78, 0.05, 0.24), mat4(s * 3.55, 10.355, lz));
         // light pool on the asphalt
-        b.glow.addRaw(groundPlane(22, 22, s * 4.2, 0.03, lz));
+        b.glow.addRaw(groundPlane(16, 16, s * 4.2, 0.03, lz));
       }
     }
 
@@ -191,7 +191,7 @@ export function createWorld(scene, renderer) {
         addCylinderBetween(b.metal, 0.045, 0.04, new THREE.Vector3(s * 14.6, 10.15, lz), new THREE.Vector3(s * 13.4, 10.22, lz), 6);
         b.metal.add(new THREE.BoxGeometry(0.95, 0.10, 0.34), mat4(s * 13.2, 10.22, lz));
         b.emissive.add(new THREE.BoxGeometry(0.78, 0.05, 0.24), mat4(s * 13.2, 10.155, lz));
-        b.glow.addRaw(groundPlane(18, 18, s * 13.0, 0.03, lz));
+        b.glow.addRaw(groundPlane(14, 14, s * 13.0, 0.03, lz));
       }
     }
 
@@ -199,28 +199,42 @@ export function createWorld(scene, renderer) {
     const rng = mulberry32(1337);
     for (let i = 0; i < 3; i++) {
       const side = i % 2 === 0 ? 1 : -1;
-      const dist = 165 + rng() * 120;
-      const h = 14 + rng() * 20;
-      const r = 70 + rng() * 60;
-      const g = new THREE.ConeGeometry(r, h, 7 + Math.floor(rng() * 2), 1);
-      b.dirt.add(g, mat4(side * dist, h / 2 - 2, (rng() - 0.5) * TILE_LEN, 0, rng() * Math.PI, 0));
+      const dist = 260 + rng() * 170;
+      const h = 16 + rng() * 22;
+      const r = 120 + rng() * 95;
+      const g = new THREE.ConeGeometry(r, h, 9, 2);
+      // jitter radially with a continuous trig hash of position (shared
+      // vertices move together — no cracks, no more perfect cones)
+      const gp = g.attributes.position;
+      for (let vi = 0; vi < gp.count; vi++) {
+        const vx = gp.getX(vi), vy = gp.getY(vi), vz = gp.getZ(vi);
+        const n = Math.sin(vx * 0.11 + vy * 0.31) * Math.sin(vz * 0.13 - vy * 0.17) * 0.16
+          + Math.sin(vx * 0.031 - vz * 0.047) * 0.22;
+        const rad = Math.hypot(vx, vz) || 1;
+        gp.setX(vi, vx + (vx / rad) * n * r * 0.14);
+        gp.setZ(vi, vz + (vz / rad) * n * r * 0.14);
+        gp.setY(vi, vy + Math.sin(vx * 0.07 + vz * 0.09) * h * 0.05);
+      }
+      g.computeVertexNormals();
+      b.dirt.add(g, mat4(side * dist, h / 2 - 3, (rng() - 0.5) * TILE_LEN, 0, rng() * Math.PI, 0, 1, 1, 0.72));
       g.dispose();
     }
     const bushGeo = new THREE.IcosahedronGeometry(1, 0);
     for (let i = 0; i < 46; i++) {
       const side = rng() < 0.5 ? 1 : -1;
-      const x = side * (19 + rng() * 26);
+      const x = side * (21 + rng() * 30);
       const z = (rng() - 0.5) * TILE_LEN;
-      const s = 0.45 + rng() * 1.1;
-      b.bush.add(bushGeo, mat4(x, s * 0.55, z, rng(), rng() * 3, rng(), s * 1.3, s, s * 1.3));
+      const s = 0.28 + rng() * 0.65;
+      b.bush.add(bushGeo, mat4(x, s * 0.4, z, rng(), rng() * 3, rng(), s * 1.5, s * 0.72, s * 1.5));
     }
     bushGeo.dispose();
     return b;
   }
 
-  function buildGantry(signMaterial) {
+  function buildGantry() {
     const metal = new GeoBucket();
-    const sign = new GeoBucket();
+    const signA = new GeoBucket();
+    const signB = new GeoBucket();
     const concrete = new GeoBucket();
     for (const s of [-1, 1]) {
       const px = s * 17.6;
@@ -234,28 +248,29 @@ export function createWorld(scene, renderer) {
       addCylinderBetween(metal, 0.055, 0.055, new THREE.Vector3(x, 8.05, 0), new THREE.Vector3(x + 1.5, 9.35, 0), 5);
       addCylinderBetween(metal, 0.045, 0.045, new THREE.Vector3(x + 1.5, 9.35, 0), new THREE.Vector3(x + 3.0, 8.05, 0), 5);
     }
-    // two sign panels per carriageway (forward ones face +Z = approaching player)
-    for (const x of [4.6, 10.9]) {
+    // two sign panels per carriageway (forward ones face +Z = approaching player);
+    // inner panel CITY CENTER, outer panel NORTH 101 (mirrored for oncoming)
+    for (const [x, bucket] of [[4.6, signA], [10.9, signB]]) {
       metal.add(new THREE.BoxGeometry(5.7, 2.45, 0.12), mat4(x, 8.25, 0.24));
       const p = new THREE.PlaneGeometry(5.55, 2.3);
       p.translate(x, 8.25, 0.315);
-      sign.addRaw(p);
+      bucket.addRaw(p);
     }
-    for (const x of [-4.6, -10.9]) {
+    for (const [x, bucket] of [[-4.6, signB], [-10.9, signA]]) {
       metal.add(new THREE.BoxGeometry(5.7, 2.45, 0.12), mat4(x, 8.25, -0.24));
       const p = new THREE.PlaneGeometry(5.55, 2.3);
       p.rotateY(Math.PI);
       p.translate(x, 8.25, -0.315);
-      sign.addRaw(p);
+      bucket.addRaw(p);
     }
     return {
       metal: metal.build(),
-      sign: sign.build(),
+      signA: signA.build(),
+      signB: signB.build(),
       concrete: concrete.build(),
     };
   }
-  const gantryA = buildGantry();
-  const gantryB = buildGantry();
+  const gantry = buildGantry();
 
   // ---------- tile factory ----------
   function buildTile() {
@@ -284,30 +299,29 @@ export function createWorld(scene, renderer) {
     add(common.dirt.build(), M.dirt, { cast: false });
     add(common.bush.build(), M.bush, { cast: true });
 
-    // two gantry variants; visibility toggled by tile parity when recycled
-    const variants = [];
-    for (const [g, mat] of [[gantryA, M.signA], [gantryB, M.signB]]) {
-      const vg = new THREE.Group();
-      const mm = new THREE.Mesh(g.metal, M.metal);
-      mm.castShadow = true;
-      mm.matrixAutoUpdate = false;
-      const sm = new THREE.Mesh(g.sign, mat);
-      sm.matrixAutoUpdate = false;
-      const cm = new THREE.Mesh(g.concrete, M.concrete);
-      cm.castShadow = true;
-      cm.matrixAutoUpdate = false;
-      vg.add(mm, sm, cm);
-      group.add(vg);
-      variants.push(vg);
-    }
-    group.userData.variants = variants;
+    const vg = new THREE.Group();
+    const mm = new THREE.Mesh(gantry.metal, M.metal);
+    mm.castShadow = true;
+    mm.matrixAutoUpdate = false;
+    const smA = new THREE.Mesh(gantry.signA, M.signA);
+    smA.matrixAutoUpdate = false;
+    const smB = new THREE.Mesh(gantry.signB, M.signB);
+    smB.matrixAutoUpdate = false;
+    const cm = new THREE.Mesh(gantry.concrete, M.concrete);
+    cm.castShadow = true;
+    cm.matrixAutoUpdate = false;
+    vg.add(mm, smA, smB, cm);
+    group.add(vg);
     return group;
   }
 
   // ---------- static ground that follows the player ----------
   const groundGeo = new THREE.PlaneGeometry(1400, 1400, 1, 1);
   groundGeo.rotateX(-Math.PI / 2);
-  const ground = new THREE.Mesh(groundGeo, M.dirt);
+  const groundBump = noiseTexture(256, 23);
+  groundBump.repeat.set(80, 80);
+  const groundMat = new THREE.MeshStandardMaterial({ color: 0x4c4036, roughness: 1.0, metalness: 0.0, bumpMap: groundBump, bumpScale: 1.2, envMapIntensity: 0.18 });
+  const ground = new THREE.Mesh(groundGeo, groundMat);
   ground.position.y = -0.06;
   ground.receiveShadow = false;
   scene.add(ground);
@@ -323,9 +337,8 @@ export function createWorld(scene, renderer) {
   }
 
   function applyVariant(tile) {
-    const parity = ((Math.round(tile.position.z / TILE_LEN) % 2) + 2) % 2;
-    tile.userData.variants[0].visible = parity === 0;
-    tile.userData.variants[1].visible = parity === 1;
+    // signs are split A/B per panel now (no per-tile variants to toggle)
+    void tile;
   }
 
   const halfSpan = (TILE_COUNT / 2) * TILE_LEN;

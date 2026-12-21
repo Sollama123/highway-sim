@@ -130,5 +130,39 @@ export function signTexture(lines) {
   return t;
 }
 
+/** Tileable-ish value-noise canvas texture (data/bump use; linear space). */
+const noiseCache = new Map();
+export function noiseTexture(size = 256, seed = 7) {
+  const key = `${size}|${seed}`;
+  if (noiseCache.has(key)) return noiseCache.get(key);
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  let s = seed >>> 0;
+  const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  ctx.fillStyle = '#808080';
+  ctx.fillRect(0, 0, size, size);
+  // layered soft blotches (wrap-drawn so edges roughly tile)
+  for (let i = 0; i < 2600; i++) {
+    const r = 2 + rnd() * 26;
+    const x = rnd() * size, y = rnd() * size;
+    const v = rnd() < 0.5 ? 0 : 255;
+    const a = 0.03 + rnd() * 0.1;
+    for (const [ox, oy] of [[0, 0], [-size, 0], [size, 0], [0, -size], [0, size]]) {
+      const g = ctx.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r);
+      g.addColorStop(0, `rgba(${v},${v},${v},${a})`);
+      g.addColorStop(1, `rgba(${v},${v},${v},0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x + ox, y + oy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  noiseCache.set(key, t);
+  return t;
+}
+
 /** Numeric formatting for the HUD. */
 export const fmt = (n) => Math.round(n).toLocaleString('en-US');
