@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HIGHWAY // DUSK — traffic sim</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e18'/%3E%3Cpath d='M32 10 22 54h6l4-18 4 18h6z' fill='%23ffb454'/%3E%3C/svg%3E'" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="hud" class="hidden">
+      <div class="panel cluster">
+        <div class="speed-row">
+          <div class="speed-block">
+            <div id="speedKmh" class="speed">0</div>
+            <div class="unit">KM/H</div>
+          </div>
+          <div class="side-stack">
+            <div class="mph-row"><span id="speedMph">0</span><span class="unit small">MPH</span></div>
+            <div class="gear-row">
+              <div class="gear-label">GEAR</div>
+              <div id="gear" class="gear">N</div>
+            </div>
+          </div>
+        </div>
+        <div class="rpm-wrap">
+          <div class="rpm-track"><div id="rpmBar" class="rpm-bar"></div></div>
+          <div class="rpm-meta"><span>RPM</span><span id="rpmText">0</span></div>
+        </div>
+        <div class="rpm-wrap nitro-wrap">
+          <div class="rpm-track"><div id="nitroBar" class="rpm-bar nitro"></div></div>
+          <div class="rpm-meta"><span>NITRO</span><span id="camLabel">CHASE</span></div>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="panel chip"><span class="dot"></span><span id="fps">60</span> FPS</div>
+        <div class="panel chip" id="trafficChip">TRAFFIC <span id="trafficCount">0</span></div>
+        <div class="panel chip hidden" id="slowChip">SLOW-MO 0.25×</div>
+      </div>
+
+      <div id="combo" class="combo hidden">
+        <div class="combo-title">NEAR MISS</div>
+        <div class="combo-x">×<span id="comboMult">2</span></div>
+        <div class="combo-sub"><span id="score">0</span> PTS</div>
+      </div>
+
+      <div id="toast" class="toast"></div>
+
+      <div id="hint" class="hint">
+        <b>W/S</b> throttle · brake&nbsp;&nbsp;<b>A/D</b> steer&nbsp;&nbsp;<b>Space</b> handbrake&nbsp;&nbsp;<b>Shift</b> nitro&nbsp;&nbsp;<b>C</b> camera&nbsp;&nbsp;<b>T</b> slow-mo&nbsp;&nbsp;<b>R</b> reset
+      </div>
+    </div>
+
+    <div id="overlay">
+      <div class="overlay-inner">
+        <div class="kicker">SOFT-BODY HIGHWAY TRAFFIC SIM</div>
+        <h1>HIGHWAY <span>//</span> DUSK</h1>
+        <p class="lede">Four lanes each way. Heavy traffic. Dents are permanent.</p>
+        <div class="controls-grid">
+          <div><kbd>W</kbd><kbd>S</kbd><span>throttle / brake · reverse</span></div>
+          <div><kbd>A</kbd><kbd>D</kbd><span>steer</span></div>
+          <div><kbd>Space</kbd><span>handbrake drift</span></div>
+          <div><kbd>Shift</kbd><span>nitro boost</span></div>
+          <div><kbd>C</kbd><span>chase / hood / cockpit</span></div>
+          <div><kbd>T</kbd><span>slow-motion impact</span></div>
+          <div><kbd>R</kbd><span>reset car</span></div>
+        </div>
+        <button id="startBtn">START ENGINE</button>
+        <div class="loader" id="loader">loading HDRI environment…</div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
