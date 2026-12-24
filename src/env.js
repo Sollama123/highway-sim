@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 
-export const HDRI_FILE = '/assets/hdri/evening_road_01_puresky_2k.hdr';
+export const HDRI_FILE = `${import.meta.env.BASE_URL}assets/hdri/evening_road_01_puresky_2k.hdr`;
 
 /**
  * Dusk environment: Poly Haven HDRI (CC0) -> PMREM for PBR reflections.

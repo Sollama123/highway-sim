@@ -41,7 +41,7 @@ export function createWorld(scene, renderer) {
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   const texLoader = new THREE.TextureLoader();
   const loadTex = (file, srgb = false) => {
-    const t = texLoader.load('/assets/asphalt/' + file);
+    const t = texLoader.load(`${import.meta.env.BASE_URL}assets/asphalt/${file}`);
     if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = maxAniso;

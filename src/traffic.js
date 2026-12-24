@@ -20,13 +20,13 @@ import { rand, clamp } from './util.js';
 export const TRAFFIC_COUNT = 72;
 
 const TYPES = [
-  { id: 'sedan', file: '/assets/models/kenney-sedan.glb', count: 18, target: { w: 1.86, h: 1.42, l: 4.7 }, wheelR: 0.34 },
-  { id: 'suv', file: '/assets/models/kenney-suv.glb', count: 14, target: { w: 1.92, h: 1.66, l: 4.85 }, wheelR: 0.36 },
-  { id: 'taxi', file: '/assets/models/kenney-taxi.glb', count: 8, target: { w: 1.86, h: 1.46, l: 4.75 }, wheelR: 0.34 },
-  { id: 'van', file: '/assets/models/kenney-van.glb', count: 10, target: { w: 1.98, h: 1.88, l: 5.05 }, wheelR: 0.36 },
-  { id: 'hatch', file: '/assets/models/kenney-hatchback-sports.glb', count: 10, target: { w: 1.82, h: 1.36, l: 4.45 }, wheelR: 0.33 },
-  { id: 'delivery', file: '/assets/models/kenney-delivery.glb', count: 6, target: { w: 2.02, h: 2.18, l: 5.65 }, wheelR: 0.38 },
-  { id: 'milk', file: '/assets/models/cesium-milk-truck.glb', count: 6, target: { w: 2.5, h: 2.39, l: 4.38 }, wheelR: 0.44 },
+  { id: 'sedan', file: 'kenney-sedan.glb', count: 18, target: { w: 1.86, h: 1.42, l: 4.7 }, wheelR: 0.34 },
+  { id: 'suv', file: 'kenney-suv.glb', count: 14, target: { w: 1.92, h: 1.66, l: 4.85 }, wheelR: 0.36 },
+  { id: 'taxi', file: 'kenney-taxi.glb', count: 8, target: { w: 1.86, h: 1.46, l: 4.75 }, wheelR: 0.34 },
+  { id: 'van', file: 'kenney-van.glb', count: 10, target: { w: 1.98, h: 1.88, l: 5.05 }, wheelR: 0.36 },
+  { id: 'hatch', file: 'kenney-hatchback-sports.glb', count: 10, target: { w: 1.82, h: 1.36, l: 4.45 }, wheelR: 0.33 },
+  { id: 'delivery', file: 'kenney-delivery.glb', count: 6, target: { w: 2.02, h: 2.18, l: 5.65 }, wheelR: 0.38 },
+  { id: 'milk', file: 'cesium-milk-truck.glb', count: 6, target: { w: 2.5, h: 2.39, l: 4.38 }, wheelR: 0.44 },
 ];
 
 // instanceColour tints multiply the baked colormap/photo texture, so keep
@@ -213,7 +213,7 @@ export class Traffic {
   }
 
   async _buildType(t) {
-    const gltf = await loadGLB(t.file);
+    const gltf = await loadGLB(`${import.meta.env.BASE_URL}assets/models/${t.file}`);
     const bodyByMat = new Map(); // material -> {material, geos[]}
     const wheelMeshes = []; // {geo, name, centre}
     let wheelMat = null;

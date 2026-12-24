@@ -30,6 +30,10 @@ npm run dev        # → http://127.0.0.1:5173/
 
 Production build: `npm run build` (output in `dist/`), preview with `npm run preview`.
 
+The [Sammy import](public/sammy/) includes the Top Frame gallery and all 16
+original source archives. The Pages build serves the gallery at
+`sammy/top-frame-gallery.html` relative to the simulator.
+
 ## Controls
 
 | Key | Action |

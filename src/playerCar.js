@@ -31,7 +31,7 @@ export const WHEEL_ATTACH = [
   new THREE.Vector3(WHEEL_X, 0, WHEEL_Z_REAR),
 ];
 
-const CAR_MODEL_URL = '/assets/models/car-concept.glb';
+const CAR_MODEL_URL = `${import.meta.env.BASE_URL}assets/models/car-concept.glb`;
 const MODEL_SCALE = 0.8;
 // equilibrium suspension compression: (m*g/4)/k with m=1400, k=45000 (vehicle.js)
 const EXT_REST = (1400 * 9.81 / 4) / 45000;
