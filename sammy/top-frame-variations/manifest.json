@@ -1,0 +1,162 @@
+[
+  {
+    "index": 1,
+    "name": "Aurora",
+    "file": "01-aurora.zip",
+    "original_file": "GPT 6.3 ASTRA OUTPUT.zip",
+    "theme": "dark",
+    "style": "Cinematic \u00b7 Image-led",
+    "bytes": 1256843,
+    "sha256": "e8902668b1234e3674c052f59def40cbe894b01ab1405e5f2f76e120ec2495c4"
+  },
+  {
+    "index": 2,
+    "name": "Alabaster",
+    "file": "02-alabaster.zip",
+    "original_file": "build-top-frame-website (1).zip",
+    "theme": "light",
+    "style": "Technical \u00b7 Blue",
+    "bytes": 367583,
+    "sha256": "da6ca7e9ad1fa9ef296118233149db5fa3568a075aa2a7ba1d2cc199d9ea8181"
+  },
+  {
+    "index": 3,
+    "name": "Parchment",
+    "file": "03-parchment.zip",
+    "original_file": "build-top-frame-website (2).zip",
+    "theme": "light",
+    "style": "Editorial \u00b7 Serif",
+    "bytes": 464117,
+    "sha256": "dfceb84383e76b998f4f86ad2f7443220afc5a0405e8c7d4c59c8437465dd4d6"
+  },
+  {
+    "index": 4,
+    "name": "Porcelain",
+    "file": "04-porcelain.zip",
+    "original_file": "build-top-frame-website (3).zip",
+    "theme": "light",
+    "style": "Technical \u00b7 Minimal",
+    "bytes": 701711,
+    "sha256": "c5a0ba8b84077338a637cc27002d5e92c52a98f3f0b565aaa5548058b5b23e5c"
+  },
+  {
+    "index": 5,
+    "name": "Alpine",
+    "file": "05-alpine.zip",
+    "original_file": "build-top-frame-website (4).zip",
+    "theme": "adaptive",
+    "style": "Image-led \u00b7 Blue",
+    "bytes": 1746938,
+    "sha256": "e1a1748908e3aec998b8f0341c76ea1027c4506f1bf314b6c43b11fa39604b71"
+  },
+  {
+    "index": 6,
+    "name": "Field Notes",
+    "file": "06-field-notes.zip",
+    "original_file": "build-top-frame-website.zip",
+    "theme": "light",
+    "style": "Mono \u00b7 Editorial",
+    "bytes": 7689974,
+    "sha256": "e7682b3e2e64bd7e9aea4304808c530c4c410552de5febd3b549682865a493f4"
+  },
+  {
+    "index": 7,
+    "name": "Broadsheet",
+    "file": "07-broadsheet.zip",
+    "original_file": "develop-top-frame-website (1).zip",
+    "theme": "light",
+    "style": "Editorial \u00b7 Serif",
+    "bytes": 752606,
+    "sha256": "d999e447d78d2cd7df645ac43339a2b8325a461e599125037bc2e3f78e4ce0a2"
+  },
+  {
+    "index": 8,
+    "name": "Blueprint",
+    "file": "08-blueprint.zip",
+    "original_file": "develop-top-frame-website (2).zip",
+    "theme": "light",
+    "style": "Technical \u00b7 Blue",
+    "bytes": 3005048,
+    "sha256": "8620ce43fc6d0c329113b598a854e01564620a245e79b2c92055dd417dc37dd6"
+  },
+  {
+    "index": 9,
+    "name": "Cupertino",
+    "file": "09-cupertino.zip",
+    "original_file": "develop-top-frame-website (3).zip",
+    "theme": "light",
+    "style": "Minimal \u00b7 Technical",
+    "bytes": 1325184,
+    "sha256": "ba8ce0f66b7c7148e43731d7392207f93b025366e1f70bf5077188f941cdae64"
+  },
+  {
+    "index": 10,
+    "name": "Obsidian",
+    "file": "10-obsidian.zip",
+    "original_file": "develop-top-frame-website.zip",
+    "theme": "dark",
+    "style": "Minimal \u00b7 Dark",
+    "bytes": 219278,
+    "sha256": "950d88d277532c5505c562c9983957f776262c96808d6bad5a9225a4eff0a5f9"
+  },
+  {
+    "index": 11,
+    "name": "Console",
+    "file": "11-console.zip",
+    "original_file": "top-frame-website-development (1).zip",
+    "theme": "dark",
+    "style": "Dense \u00b7 Mono",
+    "bytes": 2962790,
+    "sha256": "2c946d09d8805e49954b43ddba8d12bf68ee261124b1e883f250bbcd33410474"
+  },
+  {
+    "index": 12,
+    "name": "Limewash",
+    "file": "12-limewash.zip",
+    "original_file": "top-frame-website-development (2).zip",
+    "theme": "light",
+    "style": "Editorial \u00b7 Lime",
+    "bytes": 269954,
+    "sha256": "939143403127f9e08584430d7073390697c6fe1adcbe2c94adf990206091acf8"
+  },
+  {
+    "index": 13,
+    "name": "Cobalt",
+    "file": "13-cobalt.zip",
+    "original_file": "top-frame-website-development (3).zip",
+    "theme": "dark",
+    "style": "Dense \u00b7 Blue",
+    "bytes": 4546464,
+    "sha256": "0c271b916e4bc2ccc96fe5b27647d54f236ff6215b2c2a4bbdffee989c7c750c"
+  },
+  {
+    "index": 14,
+    "name": "Onyx",
+    "file": "14-onyx.zip",
+    "original_file": "top-frame-website-development (5).zip",
+    "theme": "dark",
+    "style": "Minimal \u00b7 Dense",
+    "bytes": 130023,
+    "sha256": "c5f20d12dc4dc6dafc2eaf35d88705aaef6a41da70458d7374ad30817d29e1cc"
+  },
+  {
+    "index": 15,
+    "name": "Verdigris",
+    "file": "15-verdigris.zip",
+    "original_file": "top-frame-website-development.zip",
+    "theme": "light",
+    "style": "Mono \u00b7 Warm",
+    "bytes": 759069,
+    "sha256": "321a4b95eae6645ae5e5af6cbf6523c881ab468efe9a927affa85c09dcd607d0"
+  },
+  {
+    "index": 16,
+    "name": "Terracotta",
+    "file": "16-terracotta.zip",
+    "original_file": "useTHIS RESULT IT IS AMAZING GPT 6.3 ASTRA.zip",
+    "theme": "light",
+    "style": "Editorial \u00b7 Warm",
+    "bytes": 8952809,
+    "sha256": "84ecfe1373e33682e9623ff83782b4f28f579de3aed8bf602d3e4dd183e598bd"
+  }
+]
